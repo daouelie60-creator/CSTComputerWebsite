@@ -136,6 +136,10 @@
     "opens": "09:00",
     "closes": "19:30"
   }],
+  "specialOpeningHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-25", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" },
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2026-12-31", "opens": "00:00", "closes": "00:00" }
+  ],
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop screen replacement" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop battery replacement" } },
@@ -1193,7 +1197,7 @@ html.motion .card:hover{transform:translateY(-6px)}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.6 4 2.3-.9 1.6L11 13.4V6h2z"/></svg>
           <div>
             <b data-en="Opening hours" data-fr="Horaires">Opening hours</b>
-            <p><span data-en="Monday to Saturday: 09:00 to 19:30" data-fr="Du lundi au samedi : 09h00 &agrave; 19h30">Monday to Saturday: 09:00 to 19:30</span><br><span data-en="Sunday: closed" data-fr="Dimanche : ferm&eacute;">Sunday: closed</span></p>
+            <p><span data-en="Monday to Saturday: 09:00 to 19:30" data-fr="Du lundi au samedi : 09h00 &agrave; 19h30">Monday to Saturday: 09:00 to 19:30</span><br><span data-en="Sunday: closed" data-fr="Dimanche : ferm&eacute;">Sunday: closed</span><br><span data-en="Holidays: closed on 25 and 31 December" data-fr="F&ecirc;tes : ferm&eacute; les 25 et 31 d&eacute;cembre">Holidays: closed on 25 and 31 December</span></p>
             <span class="openbadge" id="openbadge-contact"><span class="dot"></span><span class="txt"></span></span>
           </div>
         </div>
@@ -1382,6 +1386,8 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
   var OPEN_FROM = 9;      /* opens 09:00  <- CHANGE-ME-HOURS if this is wrong */
   var OPEN_TO   = 19.5;   /* closes 19:30 */
   var OPEN_DAYS = [1,2,3,4,5,6];   /* Monday to Saturday */
+  /* Holidays when the shop is closed, as "MM-DD" (every year). */
+  var CLOSED_DATES = ["12-25", "12-31"];   /* Christmas Day, New Year's Eve */
 
   (function openNow(){
     var els = [document.getElementById('openbadge-top'), document.getElementById('openbadge-contact')].filter(Boolean);
@@ -1395,11 +1401,25 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
         var g = {};
         f.forEach(function(p){ g[p.type] = p.value; });
         var map = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
-        return { day: map[g.weekday], h: Number(g.hour) + Number(g.minute)/60 };
+        var dp = new Intl.DateTimeFormat('en-CA', {
+          timeZone:'Asia/Beirut', year:'numeric', month:'2-digit', day:'2-digit'
+        }).formatToParts(new Date());
+        var q = {};
+        dp.forEach(function(p){ q[p.type] = p.value; });
+        return { day: map[g.weekday], h: Number(g.hour) + Number(g.minute)/60,
+                 y: Number(q.year), m: Number(q.month), d: Number(q.day) };
       } catch(e) {
         var d = new Date();
-        return { day: d.getDay(), h: d.getHours() + d.getMinutes()/60 };
+        return { day: d.getDay(), h: d.getHours() + d.getMinutes()/60,
+                 y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() };
       }
+    }
+
+    /* Is the shop open on the day that is `ahead` days after today? */
+    function openOn(now, ahead){
+      var t = new Date(Date.UTC(now.y, now.m - 1, now.d + ahead));
+      var md = String(t.getUTCMonth() + 1).padStart(2,'0') + '-' + String(t.getUTCDate()).padStart(2,'0');
+      return OPEN_DAYS.indexOf(t.getUTCDay()) !== -1 && CLOSED_DATES.indexOf(md) === -1;
     }
 
     function hhmm(n){
@@ -1409,7 +1429,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
 
     function paint(){
       var now = beirut();
-      var open = OPEN_DAYS.indexOf(now.day) !== -1 && now.h >= OPEN_FROM && now.h < OPEN_TO;
+      var open = openOn(now, 0) && now.h >= OPEN_FROM && now.h < OPEN_TO;
       var soon = open && (OPEN_TO - now.h) <= 1;
       var txt;
       if (open) {
@@ -1417,17 +1437,17 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
           ? (soon ? 'Ouvert · ferme à ' + hhmm(OPEN_TO) : 'Ouvert · jusqu’à ' + hhmm(OPEN_TO))
           : (soon ? 'Open · closing at ' + hhmm(OPEN_TO) : 'Open now · until ' + hhmm(OPEN_TO));
       } else {
-        var nextDay = now.day;
-        for (var i = 1; i <= 7; i++) {
-          var d = (now.day + i) % 7;
-          if (OPEN_DAYS.indexOf(d) !== -1) { nextDay = d; break; }
-        }
-        var opensToday = OPEN_DAYS.indexOf(now.day) !== -1 && now.h < OPEN_FROM;
+        var ahead = 1;
+        while (ahead < 14 && !openOn(now, ahead)) ahead++;
+        var nextDay = (now.day + ahead) % 7;
+        var opensToday = openOn(now, 0) && now.h < OPEN_FROM;
         var when = opensToday
           ? (lang === 'fr' ? 'aujourd’hui' : 'today')
-          : (nextDay === (now.day + 1) % 7
+          : (ahead === 1
               ? (lang === 'fr' ? 'demain' : 'tomorrow')
-              : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][nextDay]);
+              : (lang === 'fr'
+                  ? ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']
+                  : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'])[nextDay]);
         txt = (lang === 'fr' ? 'Fermé · ouvre ' : 'Closed · opens ') + when + ' ' + hhmm(OPEN_FROM);
       }
       els.forEach(function(el){
