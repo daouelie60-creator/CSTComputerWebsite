@@ -33,7 +33,7 @@
     - Phones 09 543 055 (landline) and 03 429 017 (mobile + WhatsApp)
     - Address: Jbeil, next to Enjm gas station
     - Google Maps "Directions" link
-    - Closing time 19:30, as Google currently shows it
+    - Hours as Google shows them: Mon-Fri 09:00-19:30, Sat 10:30-16:30
 
   THE ONLINE SHOP
   Customers browse products, fill a basket, choose delivery or pickup and a
@@ -132,9 +132,14 @@
   ],
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
     "opens": "09:00",
     "closes": "19:30"
+  }, {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Saturday",
+    "opens": "10:30",
+    "closes": "16:30"
   }],
   "specialOpeningHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-25", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" },
@@ -1197,7 +1202,7 @@ html.motion .card:hover{transform:translateY(-6px)}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.6 4 2.3-.9 1.6L11 13.4V6h2z"/></svg>
           <div>
             <b data-en="Opening hours" data-fr="Horaires">Opening hours</b>
-            <p><span data-en="Monday to Saturday: 09:00 to 19:30" data-fr="Du lundi au samedi : 09h00 &agrave; 19h30">Monday to Saturday: 09:00 to 19:30</span><br><span data-en="Sunday: closed" data-fr="Dimanche : ferm&eacute;">Sunday: closed</span><br><span data-en="Holidays: closed on 25 and 31 December" data-fr="F&ecirc;tes : ferm&eacute; les 25 et 31 d&eacute;cembre">Holidays: closed on 25 and 31 December</span></p>
+            <p><span data-en="Monday to Friday: 09:00 to 19:30" data-fr="Du lundi au vendredi : 09h00 &agrave; 19h30">Monday to Friday: 09:00 to 19:30</span><br><span data-en="Saturday: 10:30 to 16:30" data-fr="Samedi : 10h30 &agrave; 16h30">Saturday: 10:30 to 16:30</span><br><span data-en="Sunday: closed" data-fr="Dimanche : ferm&eacute;">Sunday: closed</span><br><span data-en="Holidays: closed on 25 and 31 December" data-fr="F&ecirc;tes : ferm&eacute; les 25 et 31 d&eacute;cembre">Holidays: closed on 25 and 31 December</span></p>
             <span class="openbadge" id="openbadge-contact"><span class="dot"></span><span class="txt"></span></span>
           </div>
         </div>
@@ -1381,11 +1386,13 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
   if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Open now / Closed, worked out in Beirut time ----------
-     OPEN_FROM / OPEN_TO are 24-hour numbers. DAYS is 0=Sunday .. 6=Saturday.
+     HOURS gives [opens, closes] as 24-hour numbers for each open day,
+     0=Sunday .. 6=Saturday (10.5 means 10:30). A day that is missing is closed.
      Change these if your hours change, and change them on Google too.        */
-  var OPEN_FROM = 9;      /* opens 09:00  <- CHANGE-ME-HOURS if this is wrong */
-  var OPEN_TO   = 19.5;   /* closes 19:30 */
-  var OPEN_DAYS = [1,2,3,4,5,6];   /* Monday to Saturday */
+  var HOURS = {
+    1: [9, 19.5], 2: [9, 19.5], 3: [9, 19.5], 4: [9, 19.5], 5: [9, 19.5],   /* Mon-Fri 09:00-19:30 */
+    6: [10.5, 16.5]                                                         /* Saturday 10:30-16:30 */
+  };
   /* Holidays when the shop is closed, as "MM-DD" (every year). */
   var CLOSED_DATES = ["12-25", "12-31"];   /* Christmas Day, New Year's Eve */
 
@@ -1416,10 +1423,12 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
     }
 
     /* Is the shop open on the day that is `ahead` days after today? */
+    /* Returns that day's [opens, closes], or null when closed. */
     function openOn(now, ahead){
       var t = new Date(Date.UTC(now.y, now.m - 1, now.d + ahead));
       var md = String(t.getUTCMonth() + 1).padStart(2,'0') + '-' + String(t.getUTCDate()).padStart(2,'0');
-      return OPEN_DAYS.indexOf(t.getUTCDay()) !== -1 && CLOSED_DATES.indexOf(md) === -1;
+      if (CLOSED_DATES.indexOf(md) !== -1) return null;
+      return HOURS[t.getUTCDay()] || null;
     }
 
     function hhmm(n){
@@ -1429,18 +1438,20 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
 
     function paint(){
       var now = beirut();
-      var open = openOn(now, 0) && now.h >= OPEN_FROM && now.h < OPEN_TO;
-      var soon = open && (OPEN_TO - now.h) <= 1;
+      var today = openOn(now, 0);
+      var open = !!today && now.h >= today[0] && now.h < today[1];
+      var soon = open && (today[1] - now.h) <= 1;
       var txt;
       if (open) {
         txt = lang === 'fr'
-          ? (soon ? 'Ouvert · ferme à ' + hhmm(OPEN_TO) : 'Ouvert · jusqu’à ' + hhmm(OPEN_TO))
-          : (soon ? 'Open · closing at ' + hhmm(OPEN_TO) : 'Open now · until ' + hhmm(OPEN_TO));
+          ? (soon ? 'Ouvert · ferme à ' + hhmm(today[1]) : 'Ouvert · jusqu’à ' + hhmm(today[1]))
+          : (soon ? 'Open · closing at ' + hhmm(today[1]) : 'Open now · until ' + hhmm(today[1]));
       } else {
         var ahead = 1;
         while (ahead < 14 && !openOn(now, ahead)) ahead++;
         var nextDay = (now.day + ahead) % 7;
-        var opensToday = openOn(now, 0) && now.h < OPEN_FROM;
+        var opensToday = !!today && now.h < today[0];
+        var next = opensToday ? today : openOn(now, ahead);
         var when = opensToday
           ? (lang === 'fr' ? 'aujourd’hui' : 'today')
           : (ahead === 1
@@ -1448,7 +1459,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
               : (lang === 'fr'
                   ? ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']
                   : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'])[nextDay]);
-        txt = (lang === 'fr' ? 'Fermé · ouvre ' : 'Closed · opens ') + when + ' ' + hhmm(OPEN_FROM);
+        txt = (lang === 'fr' ? 'Fermé · ouvre ' : 'Closed · opens ') + when + ' ' + hhmm(next ? next[0] : 9);
       }
       els.forEach(function(el){
         el.classList.toggle('yes', open);
