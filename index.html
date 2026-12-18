@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="CST - Computer Solution Technology, Jbeil (Byblos). Computer and laptop repair, laptops, phone cases and accessories, printers, UPS, data recovery, networks and CCTV. Free diagnostic. Call or WhatsApp 03 429 017.">
-<meta name="theme-color" content="#0A1A2F">
+<meta name="theme-color" content="#FFFFFF">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="CST - Computer Solution Technology | Jbeil, Byblos">
@@ -162,9 +162,6 @@
 
 <!--ARTIFACT:HEAD:START-->
 <title>CST Computer Solution Technology</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   /* CST brand: deep navy ground, circuit blue accent, silver highlights */
@@ -836,6 +833,208 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px var(--glow-blue)}
 @supports (backdrop-filter:blur(8px)){.mobilebar{backdrop-filter:blur(12px)}}
 footer{background:#06101F;padding:48px 0 36px}
 
+/* ========================================================================
+   CLEAN, MINIMAL REDESIGN (Dec 2026)
+   Light pages, grey bands, big centred headlines, one main action per
+   section, a slim translucent bar and gentle motion. System fonts only.
+   ======================================================================== */
+:root{
+  --paper:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface-2:#F4F5F7;
+  --tile:#F4F5F7;
+  --ink:#16181D;
+  --ink-2:#3A3F47;
+  --muted:#6B717B;
+  --rule:#E3E5E9;
+  --brand:#1668C4;
+  --brand-2:#1A74D6;
+  --brand-tint:#EAF2FC;
+  --bar:rgba(255,255,255,.78);
+  --bar-line:rgba(0,0,0,.08);
+  --radius:14px;
+  --r-lg:22px;
+  --font-head:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B0C0E;
+    --surface:#16181C;
+    --surface-2:#121417;
+    --tile:#1B1E23;
+    --ink:#F2F3F5;
+    --ink-2:#C9CDD3;
+    --muted:#8F959E;
+    --rule:#2A2E35;
+    --brand:#4E9BEF;
+    --brand-2:#6AADF3;
+    --brand-tint:#132538;
+    --bar:rgba(18,20,23,.78);
+    --bar-line:rgba(255,255,255,.08);
+  }
+}
+body{background:var(--paper);font-family:var(--font-body);font-size:17px;line-height:1.55;letter-spacing:-.011em;color:var(--ink)}
+h1,h2,h3{letter-spacing:-.025em}
+.shell{max-width:1080px;padding:0 22px}
+
+/* slim translucent top bar */
+.topbar{background:var(--bar);color:var(--ink);border-bottom:1px solid var(--bar-line)}
+@supports (backdrop-filter:blur(8px)){.topbar,.topbar.scrolled{background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}}
+.topbar.scrolled{box-shadow:none;border-bottom-color:var(--bar-line)}
+.topbar .shell{height:56px}
+.logo,.logo .logotext{color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.logo span,.logo .logotext span{color:var(--muted);font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px}
+.logo .logoimg{width:32px;height:32px;box-shadow:none}
+.topnav a{color:var(--ink-2);font-size:13.5px;font-weight:400;opacity:.85}
+.topnav a:hover{color:var(--ink);opacity:1}
+.topnav a::after{display:none}
+@media(max-width:899px){.topnav{top:56px;background:var(--paper);border-top:1px solid var(--bar-line);box-shadow:0 18px 40px rgba(0,0,0,.08)}.topnav a{border-bottom-color:var(--rule);font-size:16px}}
+.menubtn{color:var(--ink);border-color:var(--rule);border-radius:10px}
+.langtoggle{border:1px solid var(--rule);border-radius:99px;background:var(--tile)}
+.langtoggle button{color:var(--muted);font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:99px}
+.langtoggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.topcall{color:var(--brand);font-size:14px;font-weight:600}
+@media(min-width:1150px){.topcall{background:none;border:0;padding:0}.topcall:hover{background:none;text-decoration:underline}}
+
+/* buttons: solid pills, one main action */
+.btn{border-radius:99px;padding:12px 24px;font-size:16px;font-weight:600;letter-spacing:-.01em;box-shadow:none;border-width:1px}
+.btn:hover{transform:none}
+.btn:hover svg{transform:none}
+.btn-wa{background:var(--wa);box-shadow:none}
+.btn-wa:hover{box-shadow:none;filter:brightness(1.08)}
+.btn-call,.btn-solid{background:var(--brand);box-shadow:none}
+.btn-call:hover,.btn-solid:hover{box-shadow:none;background:var(--brand-2)}
+.btn-ghost,.btn-outline{background:transparent;border-color:var(--brand);color:var(--brand);box-shadow:none}
+.btn-ghost:hover,.btn-outline:hover{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:none}
+
+/* hero: centred, light, big type */
+.hero{background:var(--paper);color:var(--ink)}
+.hero::before,.hero::after{display:none}
+.hero .shell{padding-top:64px;padding-bottom:56px;text-align:center}
+@media(min-width:900px){.hero .shell{padding-top:104px;padding-bottom:88px}}
+.herogrid{display:block}
+.herotext{max-width:860px;margin:0 auto}
+.hero .label,.label{background:none;padding:0;border-radius:0;color:var(--brand);font-size:15px;font-weight:600;letter-spacing:-.005em;text-transform:none}
+.hero .label::before,.label::before{display:none}
+.hero h1{font-size:clamp(42px,8vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1.03;max-width:14ch;margin:14px auto 20px}
+.hero h1 em,html.motion .hero h1 em{font-style:normal;animation:none;color:var(--brand);background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.hero .sell{font-size:clamp(19px,2.4vw,24px);line-height:1.45;color:var(--muted);max-width:34ch;margin:0 auto 30px;font-weight:400}
+.rating{background:var(--tile);border:0;box-shadow:none;backdrop-filter:none;margin:0 auto 30px}
+.rating:hover{background:var(--rule);border:0;transform:none;box-shadow:none}
+.rating .score{color:var(--ink)}
+.rating .src{color:var(--muted)}
+.cta{justify-content:center;gap:14px}
+.hero .btn-ghost{border-color:transparent;padding-left:12px;padding-right:12px}
+.hero .btn-ghost:hover{background:transparent;color:var(--brand);text-decoration:underline}
+.promise{margin:64px auto 0;max-width:1000px;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.promise{grid-template-columns:repeat(4,1fr)}}
+.promise div{background:var(--tile);border:0;border-radius:var(--r-lg);padding:22px 18px;text-align:center}
+.promise b{color:var(--ink);font-size:16px;font-weight:600}
+.promise b::before{display:block;margin:0 auto 10px;width:26px;height:26px;background-size:15px;background-color:var(--brand)}
+.promise span{color:var(--muted);font-size:14px}
+.strap{color:var(--muted);font-size:12.5px;letter-spacing:.2em;margin-top:40px;font-weight:600}
+.strap b{color:var(--ink);font-weight:600}
+
+/* sections: generous space, centred headings */
+section{padding:72px 0}
+@media(min-width:900px){section{padding:112px 0}}
+.sechead{max-width:760px;margin:0 auto 48px;text-align:center}
+.sechead h2,#students h2,#business h2{font-size:clamp(32px,5.2vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1.06;margin:10px auto 14px;max-width:18ch}
+.sechead p{font-size:clamp(17px,2vw,21px);color:var(--muted);line-height:1.5;max-width:46ch;margin:0 auto}
+.band{background:var(--surface-2);border:0}
+
+/* tiles: soft grey, no borders, no shadows */
+.pick,.pillar,.card,.stat,.hstep{background:var(--tile);border:0;border-radius:var(--r-lg);box-shadow:none}
+.band .card,.band .prod,.band .stat{background:var(--surface)}
+.pick:hover,.pillar:hover,.card:hover,html.motion .card:hover,.pick:focus-visible{transform:scale(1.015);border:0;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.pick .pico,.pillar svg,.card .ico{background:none;padding:0;color:var(--brand)}
+.pick .pico{width:34px;height:34px}
+.pillar svg{width:32px;height:32px}
+.card .ico{width:28px;height:28px}
+.pick h3{font-size:22px;font-weight:700;letter-spacing:-.025em}
+.pick p,.pillar p,.card p{color:var(--muted)}
+.pick .go,.card .ask{color:var(--brand);font-weight:500}
+.pillar h3{font-size:17px;letter-spacing:-.015em;text-transform:none;font-weight:700}
+.chooser,.pillars,.svc{gap:16px}
+.card h3{font-size:19px;font-weight:700}
+.how{gap:16px;margin-top:56px}
+.hstep{padding:26px}
+.hstep .hn{background:var(--ink);color:var(--paper);box-shadow:none}
+
+/* students and business */
+.split li{font-size:17px}
+.split li svg,.band-slate .split li svg{background:none;padding:0;width:19px;height:19px;color:var(--brand)}
+.stat{padding:26px}
+.stat b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-size:36px;letter-spacing:-.035em;font-weight:700}
+.stat span{color:var(--muted)}
+.band-slate{background:#0B0C0E;color:#F2F3F5}
+.band-slate .label{color:#6AADF3}
+.band-slate .split li svg{color:#6AADF3}
+#business .split{margin:0 auto;text-align:left}
+#business h2{max-width:20ch}
+
+/* shop */
+.filters{justify-content:center;gap:8px;margin-bottom:34px}
+.chip{background:var(--surface);border:1px solid var(--rule);color:var(--ink-2);font-weight:500;box-shadow:none}
+.chip:hover{background:var(--surface);border-color:var(--ink-2);color:var(--ink);transform:none}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:none}
+.prod{border:0;border-radius:var(--r-lg);box-shadow:none}
+.prod:hover{transform:scale(1.015);border:0;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.prod .pimg{background:var(--tile)}
+.prod .pimg svg{color:var(--muted);opacity:.6}
+.prod .tag{background:var(--ink);color:var(--paper);box-shadow:none}
+.prod h3{font-size:16.5px;font-weight:600}
+.prod .price{color:var(--ink)}
+.addbtn{background:var(--brand);border:0;box-shadow:none;font-weight:600}
+.addbtn:hover{transform:none;box-shadow:none;background:var(--brand-2)}
+.addbtn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.addbtn.added{background:var(--wa);box-shadow:none}
+.cartfab{background:var(--ink);color:var(--paper);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.cartfab:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.26)}
+.cartfab .n{background:var(--paper);color:var(--ink)}
+.carthead{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--rule)}
+.cartclose{color:var(--ink)}
+.totrow .tv{color:var(--ink)}
+
+/* questions: clean lines instead of boxes */
+.faq{max-width:820px;margin:0 auto;gap:0}
+.faq details,.faq details[open]{background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none}
+.faq details:first-child{border-top:1px solid var(--rule)}
+.faq summary{padding:22px 4px;font-size:18px;font-weight:600}
+.faq summary:hover{color:var(--brand)}
+.faq summary::after{background:none;color:var(--muted);font-weight:400;font-size:24px}
+.faq .fa{padding:0 4px 24px;color:var(--muted);font-size:16.5px}
+
+/* contact */
+#contact form,#contact .info{background:var(--surface);border:0;border-radius:var(--r-lg);box-shadow:none;padding:30px}
+input,select,textarea{background:var(--tile);border:1px solid transparent;border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-tint);background:var(--surface)}
+.inforow svg{background:none;padding:0;color:var(--brand);margin-top:2px}
+.inforow{border-bottom-color:var(--rule)}
+
+/* phone bar and footer */
+.mobilebar{background:var(--bar);border-top:1px solid var(--bar-line)}
+@supports (backdrop-filter:blur(8px)){.mobilebar{backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}}
+.mobilebar a{color:var(--ink);border-right-color:var(--bar-line);font-weight:500}
+.mobilebar .wa{color:var(--wa)}
+footer{background:var(--surface-2);color:var(--muted);font-size:13px;padding:44px 0 34px;border-top:1px solid var(--rule)}
+footer b{color:var(--ink);font-size:13.5px;font-weight:600}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--ink)}
+.copy{border-top-color:var(--rule);color:var(--muted);font-size:12px}
+
+/* gentle motion: content rises a little as it comes into view */
+html.motion [data-reveal]{transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+html.motion .prod{animation:none;opacity:1}
+html.motion .openbadge.yes .dot{animation:none}
+@media(max-width:640px){
+  .hero .shell{padding-top:44px;padding-bottom:40px}
+  .hero .btn-ghost{width:auto}
+  .sechead h2,#students h2,#business h2{font-size:32px}
+  .promise{margin-top:40px}
+}
+
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 <!--ARTIFACT:HEAD:END-->
@@ -1136,7 +1335,7 @@ footer{background:#06101F;padding:48px 0 36px}
     <div class="split">
       <div>
         <span class="label" data-en="Students" data-fr="&Eacute;tudiants">Students</span>
-        <h2 style="font-size:clamp(26px,3.8vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:9px 0 14px" data-en="4 km from LAU Byblos. Do not lose a week to a broken laptop." data-fr="&Agrave; 4 km de la LAU Byblos. Ne perdez pas une semaine &agrave; cause d'un portable en panne.">4 km from LAU Byblos. Do not lose a week to a broken laptop.</h2>
+        <h2 data-en="4 km from LAU Byblos. Do not lose a week to a broken laptop." data-fr="&Agrave; 4 km de la LAU Byblos. Ne perdez pas une semaine &agrave; cause d'un portable en panne.">4 km from LAU Byblos. Do not lose a week to a broken laptop.</h2>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l5 5L20 6"/></svg><span data-en="Same-day screen and battery repairs, so you are not without a machine in exam week." data-fr="R&eacute;paration d'&eacute;cran et de batterie le jour m&ecirc;me, pour ne pas rester sans machine en p&eacute;riode d'examens.">Same-day screen and battery repairs, so you are not without a machine in exam week.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l5 5L20 6"/></svg><span data-en="Refurbished laptops at student prices, tested and sold with warranty." data-fr="Ordinateurs reconditionn&eacute;s &agrave; prix &eacute;tudiant, test&eacute;s et garantis.">Refurbished laptops at student prices, tested and sold with warranty.</span></li>
@@ -1160,7 +1359,7 @@ footer{background:#06101F;padding:48px 0 36px}
     <div class="split" style="grid-template-columns:1fr;max-width:720px">
       <div>
         <span class="label" data-en="For business" data-fr="Pour les entreprises">For business</span>
-        <h2 style="font-size:clamp(26px,3.8vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:9px 0 14px" data-en="Without a support contract, every problem is an emergency." data-fr="Sans contrat de maintenance, chaque probl&egrave;me devient une urgence.">Without a support contract, every problem is an emergency.</h2>
+        <h2 data-en="Without a support contract, every problem is an emergency." data-fr="Sans contrat de maintenance, chaque probl&egrave;me devient une urgence.">Without a support contract, every problem is an emergency.</h2>
         <p style="color:var(--on-slate-2);font-size:17px;margin:0 0 22px;max-width:52ch" data-en="We install and maintain the systems small companies in Jbeil actually run on, and we come to you. Monthly support with priority on-site visits across Jbeil, Keserwan and Batroun." data-fr="Nous installons et entretenons les syst&egrave;mes dont vivent les entreprises de Jbeil, et nous nous d&eacute;pla&ccedil;ons. Contrats mensuels avec interventions prioritaires sur Jbeil, le Keserwan et Batroun.">We install and maintain the systems small companies in Jbeil actually run on, and we come to you. Monthly support with priority on-site visits across Jbeil, Keserwan and Batroun.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l5 5L20 6"/></svg><span data-en="Office cabling, switches, routers and business Wi-Fi, tested room by room." data-fr="C&acirc;blage, switches, routeurs et Wi-Fi professionnel, test&eacute;s pi&egrave;ce par pi&egrave;ce.">Office cabling, switches, routers and business Wi-Fi, tested room by room.</span></li>
