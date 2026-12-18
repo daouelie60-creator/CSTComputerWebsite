@@ -11,12 +11,12 @@
 <meta property="og:description" content="Computer repair, laptops, printers and IT services in Jbeil (Byblos). Free diagnostic, fixed price before we start, warranty on parts and labour.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:image" content="https://daouelie60-creator.github.io/CSTComputerWebsite/images/og-shop.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The CST Computer counter and shelves in Jbeil">
+<meta property="og:image" content="https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg">
+<meta property="og:image:width" content="240">
+<meta property="og:image:height" content="240">
+<meta property="og:image:alt" content="CST Computer logo">
 <meta property="og:url" content="https://daouelie60-creator.github.io/CSTComputerWebsite/">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
 <link rel="apple-touch-icon" href="images/logo.jpg">
 
@@ -103,7 +103,7 @@
   "name": "CST - Computer Solution Technology",
   "alternateName": ["CST Jbeil", "CST Byblos"],
   "description": "Computer and laptop sales, repair and IT services in Jbeil (Byblos), Lebanon.",
-  "image": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/og-shop.jpg",
+  "image": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
   "telephone": "+9613429017",
   "logo": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
   "email": "daouelie60@gmail.com",
@@ -388,11 +388,6 @@ section{padding:56px 0}
 .sechead p{color:var(--muted);font-size:17.5px;margin:0}
 
 /* ---------- services ---------- */
-.gallery{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-@media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);gap:14px}}
-.gallery figure{margin:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}
-.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.gallery figcaption{padding:9px 12px;font-size:14px;color:var(--ink-2)}
 .svc{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.svc{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.svc{grid-template-columns:repeat(4,1fr)}}
@@ -768,19 +763,9 @@ h1,h2,h3,.logo,.btn,.stat b,.strap,.promise b,.pick .go,.card .ask,.chip,.addbtn
 .hero .shell{padding-top:46px;padding-bottom:40px}
 @media(min-width:900px){.hero .shell{padding-top:72px;padding-bottom:56px}}
 .herogrid{display:grid;gap:36px;align-items:center}
-@media(min-width:960px){.herogrid{grid-template-columns:1.05fr .95fr;gap:56px}}
 .hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.035em;line-height:1.02;margin:18px 0 18px}
 .hero .sell{font-size:clamp(17px,2vw,19.5px);line-height:1.6;color:#B9C9DA}
 .cta{margin-bottom:0}
-.heroart{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.12);aspect-ratio:4/3;background:#0B1D35}
-.heroart img{width:100%;height:100%;object-fit:cover}
-.heroart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,31,0) 55%,rgba(6,16,31,.75) 100%);pointer-events:none}
-.herotag{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
-  padding:11px 15px;border-radius:14px;background:rgba(8,20,38,.62);border:1px solid rgba(255,255,255,.14);color:#E6EEF6;font-size:13.5px}
-@supports (backdrop-filter:blur(8px)){.herotag{backdrop-filter:blur(10px)}}
-.herotag .openbadge{color:#fff;font-weight:600}
-.herotag-place{color:#B9C9DA}
-@media(max-width:959px){.heroart{max-width:640px}}
 .rating{margin:0 0 26px}
 .promise{margin-top:40px;gap:12px;background:none;border:0}
 .promise div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px}
@@ -791,7 +776,7 @@ h1,h2,h3,.logo,.btn,.stat b,.strap,.promise b,.pick .go,.card .ask,.chip,.addbtn
 .strap b{color:#CFE5FA}
 
 /* "what do you need", pillars, services */
-.pick,.pillar,.card,.stat,.prod,.faq details,.gallery figure{border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.pick,.pillar,.card,.stat,.prod,.faq details{border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
 .pick{padding:26px 24px 24px;border-width:1px}
 .pick:hover,.pillar:hover,.card:hover{box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--brand) 45%,var(--rule))}
 .pick .pico,.pillar svg,.card .ico{box-sizing:content-box;padding:10px;border-radius:14px;background:var(--brand-tint);color:var(--brand)}
@@ -807,20 +792,6 @@ h1,h2,h3,.logo,.btn,.stat b,.strap,.promise b,.pick .go,.card .ask,.chip,.addbtn
 .how{gap:14px;background:none;border:0;margin-top:40px}
 .hstep{border:1px solid var(--rule);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm)}
 .hstep .hn{width:34px;height:34px;font-size:15px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px rgba(22,104,196,.3)}
-
-/* shop photos: one big picture and five smaller ones */
-.gallery{gap:14px}
-.gallery figure{position:relative;border:0;background:var(--surface-2)}
-.gallery img{transition:transform .6s cubic-bezier(.16,.7,.3,1)}
-.gallery figure:hover img{transform:scale(1.05)}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-weight:600;font-size:14px;
-  background:linear-gradient(180deg,rgba(6,16,31,0),rgba(6,16,31,.78))}
-@media(min-width:900px){
-  .gallery{grid-template-columns:repeat(4,1fr)}
-  .gallery figure:first-child{grid-column:span 2;grid-row:span 2}
-  .gallery figure:first-child img{height:100%}
-  .gallery figure:first-child figcaption{font-size:16px;padding:40px 18px 16px}
-}
 
 /* bands */
 .band{background:var(--surface-2);border:0}
@@ -927,13 +898,6 @@ footer{background:#06101F;padding:48px 0 36px}
       </a>
     </div>
    </div>
-   <figure class="heroart">
-    <img src="images/shop/shop-counter.jpg" alt="Inside the CST shop in Jbeil: the counter with keyboards and mice on display" width="1200" height="900" fetchpriority="high" decoding="async">
-    <figcaption class="herotag">
-     <span class="openbadge" id="openbadge-hero"><span class="dot"></span><span class="txt"></span></span>
-     <span class="herotag-place" data-en="Next to Enjm gas station, Jbeil" data-fr="&Agrave; c&ocirc;t&eacute; de la station Enjm, Jbeil">Next to Enjm gas station, Jbeil</span>
-    </figcaption>
-   </figure>
    </div>
 
     <div class="promise">
@@ -1085,24 +1049,6 @@ footer{background:#06101F;padding:48px 0 36px}
         <b data-en="Fixed, tested, guaranteed" data-fr="R&eacute;par&eacute;, test&eacute;, garanti">Fixed, tested, guaranteed</b>
         <span data-en="Most repairs the same day. Warranty on parts and on our work, and your files stay yours." data-fr="La plupart le jour m&ecirc;me. Garantie pi&egrave;ces et main-d'&oelig;uvre, et vos fichiers restent les v&ocirc;tres.">Most repairs the same day. Warranty on parts and on our work, and your files stay yours.</span>
       </div></div>
-    </div>
-  </div>
-</section>
-
-<section id="inside">
-  <div class="shell">
-    <div class="sechead">
-      <span class="label" data-en="Our shop" data-fr="Le magasin">Our shop</span>
-      <h2 data-en="Come and see us in Jbeil." data-fr="Venez nous voir &agrave; Jbeil.">Come and see us in Jbeil.</h2>
-      <p data-en="Laptops, parts, accessories and cameras on the shelves, and a counter where we look at your device while you wait." data-fr="Ordinateurs, pi&egrave;ces, accessoires et cam&eacute;ras en rayon, et un comptoir o&ugrave; nous regardons votre appareil pendant que vous attendez.">Laptops, parts, accessories and cameras on the shelves, and a counter where we look at your device while you wait.</p>
-    </div>
-    <div class="gallery">
-      <figure><img src="images/shop/shop-counter.jpg" alt="The CST counter with keyboards and mice on display" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Our counter" data-fr="Notre comptoir">Our counter</figcaption></figure>
-      <figure><img src="images/shop/shop-shelves.jpg" alt="Shelves of routers, keyboards, mice and accessories" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Networking and accessories" data-fr="R&eacute;seau et accessoires">Networking and accessories</figcaption></figure>
-      <figure><img src="images/shop/shop-graphics-cards.jpg" alt="Graphics cards on the shelf, including GeForce RTX models" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Graphics cards and PC parts" data-fr="Cartes graphiques et pi&egrave;ces PC">Graphics cards and PC parts</figcaption></figure>
-      <figure><img src="images/shop/shop-laptops.jpg" alt="Shop shelves with a laptop on the front counter" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Laptops and peripherals" data-fr="Ordinateurs et p&eacute;riph&eacute;riques">Laptops and peripherals</figcaption></figure>
-      <figure><img src="images/shop/shop-cctv.jpg" alt="Shelf of CCTV cameras and video recorders" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="CCTV cameras and recorders" data-fr="Cam&eacute;ras et enregistreurs">CCTV cameras and recorders</figcaption></figure>
-      <figure><img src="images/shop/shop-accessories.jpg" alt="Headphones, phone accessories and tripods on display" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Audio and phone accessories" data-fr="Audio et accessoires t&eacute;l&eacute;phone">Audio and phone accessories</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1530,7 +1476,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
   var CLOSED_DATES = ["12-25", "12-31"];   /* Christmas Day, New Year's Eve */
 
   (function openNow(){
-    var els = [document.getElementById('openbadge-top'), document.getElementById('openbadge-hero'), document.getElementById('openbadge-contact')].filter(Boolean);
+    var els = [document.getElementById('openbadge-top'), document.getElementById('openbadge-contact')].filter(Boolean);
     if (!els.length) return;
 
     function beirut(){
@@ -2118,7 +2064,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
       if (delay) el.style.transitionDelay = delay + 'ms';
       targets.push(el);
     }
-    ['.chooser', '.pillars', '.gallery', '#services .svc', '#services .how', '.faq', '#students .statgrid']
+    ['.chooser', '.pillars', '#services .svc', '#services .how', '.faq', '#students .statgrid']
       .forEach(function(sel){
         document.querySelectorAll(sel).forEach(function(parent){
           Array.prototype.forEach.call(parent.children, function(child, i){
@@ -2127,7 +2073,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
         });
       });
     ['.sechead', '#students .split > div', '#business .split > div',
-     '#contact form', '#contact .info', '.heroart']
+     '#contact form', '#contact .info']
       .forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ add(el, 0); }); });
 
     function showAll(){ targets.forEach(function(el){ el.classList.add('vis'); }); }
