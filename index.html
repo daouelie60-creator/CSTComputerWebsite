@@ -11,11 +11,12 @@
 <meta property="og:description" content="Computer repair, laptops, printers and IT services in Jbeil (Byblos). Free diagnostic, fixed price before we start, warranty on parts and labour.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:image" content="https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg">
-<meta property="og:image:width" content="240">
-<meta property="og:image:height" content="240">
+<meta property="og:image" content="https://daouelie60-creator.github.io/CSTComputerWebsite/images/og-shop.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The CST Computer counter and shelves in Jbeil">
 <meta property="og:url" content="https://daouelie60-creator.github.io/CSTComputerWebsite/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
 <link rel="apple-touch-icon" href="images/logo.jpg">
 
@@ -32,7 +33,7 @@
     - Phones 09 543 055 (landline) and 03 429 017 (mobile + WhatsApp)
     - Address: Jbeil, next to Enjm gas station
     - Google Maps "Directions" link
-    - Closing time 19:30, as Google currently shows it
+    - Hours as Google shows them: Mon-Fri 09:00-19:30, Sat 10:30-16:30
 
   THE ONLINE SHOP
   Customers browse products, fill a basket, choose delivery or pickup and a
@@ -102,9 +103,9 @@
   "name": "CST - Computer Solution Technology",
   "alternateName": ["CST Jbeil", "CST Byblos"],
   "description": "Computer and laptop sales, repair and IT services in Jbeil (Byblos), Lebanon.",
+  "image": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/og-shop.jpg",
   "telephone": "+9613429017",
   "logo": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
-  "image": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
   "email": "daouelie60@gmail.com",
   "contactPoint": [{
     "@type": "ContactPoint",
@@ -130,10 +131,19 @@
   ],
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
     "opens": "09:00",
     "closes": "19:30"
+  }, {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Saturday",
+    "opens": "10:30",
+    "closes": "16:30"
   }],
+  "specialOpeningHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-25", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" },
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2026-12-31", "opens": "00:00", "closes": "00:00" }
+  ],
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop screen replacement" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop battery replacement" } },
@@ -154,7 +164,7 @@
 <title>CST Computer Solution Technology</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   /* CST brand: deep navy ground, circuit blue accent, silver highlights */
@@ -334,7 +344,7 @@ a{color:var(--brand)}
 /* ---------- four pillars ---------- */
 .pillars{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 @media(min-width:900px){.pillars{grid-template-columns:repeat(4,1fr);gap:14px}}
-.pillar{background:var(--surface);padding:26px 22px 28px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--rule);border-radius:6px;box-shadow:0 2px 8px rgba(10,26,47,.06);transition:all .28s cubic-bezier(.16,.7,.3,1)}
+.pillar{color:inherit;text-decoration:none;background:var(--surface);padding:26px 22px 28px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--rule);border-radius:6px;box-shadow:0 2px 8px rgba(10,26,47,.06);transition:all .28s cubic-bezier(.16,.7,.3,1)}
 .pillar:hover{transform:translateY(-4px);border-color:var(--brand-accent);box-shadow:0 12px 28px rgba(22,104,196,.12)}
 .pillar svg{width:40px;height:40px;color:var(--brand-2);margin-bottom:4px;transition:transform .28s cubic-bezier(.16,.7,.3,1)}
 .pillar:hover svg{transform:scale(1.12) translateY(-2px)}
@@ -378,6 +388,11 @@ section{padding:56px 0}
 .sechead p{color:var(--muted);font-size:17.5px;margin:0}
 
 /* ---------- services ---------- */
+.gallery{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);gap:14px}}
+.gallery figure{margin:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:9px 12px;font-size:14px;color:var(--ink-2)}
 .svc{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.svc{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.svc{grid-template-columns:repeat(4,1fr)}}
@@ -702,6 +717,154 @@ html.motion .openbadge.yes .dot{animation:livePulse 2.8s cubic-bezier(.4,.4,.6,.
 html.motion .card{transition:transform .28s cubic-bezier(.16,.7,.3,1), box-shadow .28s ease, border-color .28s ease}
 html.motion .card:hover{transform:translateY(-6px)}
 
+/* ========================================================================
+   STYLE REFRESH (Dec 2026): softer, rounder, photo-led look.
+   Fonts: Plus Jakarta Sans for headings, Inter for text.
+   ======================================================================== */
+:root{
+  --radius:12px;
+  --r-lg:18px;
+  --shadow-sm:0 1px 2px rgba(10,26,47,.05),0 2px 8px rgba(10,26,47,.05);
+  --shadow-md:0 2px 4px rgba(10,26,47,.04),0 12px 32px rgba(10,26,47,.09);
+  --shadow-lg:0 30px 70px rgba(3,10,22,.45);
+  --font-head:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{scroll-padding-top:84px}
+body{background-image:none;font-family:var(--font-body);font-size:16.5px;letter-spacing:-.003em}
+h1,h2,h3,.logo,.btn,.stat b,.strap,.promise b,.pick .go,.card .ask,.chip,.addbtn,.cartfab,.prod .price,.totrow,.hstep b,.hstep .hn,.inforow b,footer b,.faq summary,.faq summary::after,.qr .qrtext b,.rating .score,.logo .logotext{font-family:var(--font-head)}
+.mono,.tel,.label,.langtoggle button,.qty span,.prod .tag,.topcall{font-family:var(--font-body);font-variant-numeric:tabular-nums}
+.label{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;font-weight:700;line-height:1.45;
+  padding:6px 12px;border-radius:12px;background:var(--brand-tint);color:var(--brand);
+}
+.label::before{content:"";width:6px;height:6px;border-radius:99px;background:currentColor}
+.hero .label,.band-slate .label{background:rgba(124,190,247,.14);color:#9CCEFA}
+.sechead{margin-bottom:36px}
+.sechead h2,#students h2,#business h2{font-weight:800;letter-spacing:-.03em}
+.sechead h2{margin:14px 0 12px}
+.sechead p{font-size:17px;line-height:1.65}
+
+/* top bar */
+.topbar .shell{height:68px}
+.logo .logoimg{width:42px;height:42px}
+.topnav a{padding:8px 2px;position:relative}
+@media(min-width:900px){
+  .topnav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--brand-2);transform:scaleX(0);transition:transform .25s ease}
+  .topnav a:hover::after{transform:scaleX(1)}
+}
+@media(max-width:899px){.topnav{top:68px}}
+.langtoggle{border-radius:99px}
+.langtoggle button{padding:6px 11px;font-size:11.5px}
+@media(min-width:1150px){.topcall{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}.topcall:hover{background:rgba(255,255,255,.14)}}
+
+/* buttons: pill shaped */
+.btn{border-radius:99px;padding:13px 22px;font-weight:700}
+.btn-outline{border-radius:99px}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 100% 0%,#123a6b 0%,rgba(18,58,107,0) 55%),linear-gradient(160deg,#0B1D35 0%,#06101F 100%)}
+.hero::before{display:none}
+.hero .shell{padding-top:46px;padding-bottom:40px}
+@media(min-width:900px){.hero .shell{padding-top:72px;padding-bottom:56px}}
+.herogrid{display:grid;gap:36px;align-items:center}
+@media(min-width:960px){.herogrid{grid-template-columns:1.05fr .95fr;gap:56px}}
+.hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.035em;line-height:1.02;margin:18px 0 18px}
+.hero .sell{font-size:clamp(17px,2vw,19.5px);line-height:1.6;color:#B9C9DA}
+.cta{margin-bottom:0}
+.heroart{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.12);aspect-ratio:4/3;background:#0B1D35}
+.heroart img{width:100%;height:100%;object-fit:cover}
+.heroart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,31,0) 55%,rgba(6,16,31,.75) 100%);pointer-events:none}
+.herotag{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+  padding:11px 15px;border-radius:14px;background:rgba(8,20,38,.62);border:1px solid rgba(255,255,255,.14);color:#E6EEF6;font-size:13.5px}
+@supports (backdrop-filter:blur(8px)){.herotag{backdrop-filter:blur(10px)}}
+.herotag .openbadge{color:#fff;font-weight:600}
+.herotag-place{color:#B9C9DA}
+@media(max-width:959px){.heroart{max-width:640px}}
+.rating{margin:0 0 26px}
+.promise{margin-top:40px;gap:12px;background:none;border:0}
+.promise div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px}
+.promise b{font-size:15.5px;margin-bottom:4px;color:#fff}
+.promise b::before{content:"";display:inline-block;width:18px;height:18px;margin:0 8px -3px 0;border-radius:99px;
+  background:var(--brand-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.strap{margin:30px 0 0;text-align:center;font-size:clamp(13px,1.6vw,15px);letter-spacing:.14em;color:#8FA9C2}
+.strap b{color:#CFE5FA}
+
+/* "what do you need", pillars, services */
+.pick,.pillar,.card,.stat,.prod,.faq details,.gallery figure{border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.pick{padding:26px 24px 24px;border-width:1px}
+.pick:hover,.pillar:hover,.card:hover{box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--brand) 45%,var(--rule))}
+.pick .pico,.pillar svg,.card .ico{box-sizing:content-box;padding:10px;border-radius:14px;background:var(--brand-tint);color:var(--brand)}
+.pick .pico{width:26px;height:26px}
+.pillar svg{width:26px;height:26px;margin-bottom:6px}
+.card .ico{width:22px;height:22px;margin-bottom:8px}
+.pick h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.pick .go{display:inline-flex;align-items:center;gap:6px}
+.pillar{padding:24px 22px 26px}
+.pillar h3{font-size:14px;letter-spacing:.06em}
+.card{padding:22px 22px 24px}
+.card h3{font-size:17.5px;font-weight:800;letter-spacing:-.015em}
+.how{gap:14px;background:none;border:0;margin-top:40px}
+.hstep{border:1px solid var(--rule);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm)}
+.hstep .hn{width:34px;height:34px;font-size:15px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px rgba(22,104,196,.3)}
+
+/* shop photos: one big picture and five smaller ones */
+.gallery{gap:14px}
+.gallery figure{position:relative;border:0;background:var(--surface-2)}
+.gallery img{transition:transform .6s cubic-bezier(.16,.7,.3,1)}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-weight:600;font-size:14px;
+  background:linear-gradient(180deg,rgba(6,16,31,0),rgba(6,16,31,.78))}
+@media(min-width:900px){
+  .gallery{grid-template-columns:repeat(4,1fr)}
+  .gallery figure:first-child{grid-column:span 2;grid-row:span 2}
+  .gallery figure:first-child img{height:100%}
+  .gallery figure:first-child figcaption{font-size:16px;padding:40px 18px 16px}
+}
+
+/* bands */
+.band{background:var(--surface-2);border:0}
+.band-slate{background:radial-gradient(80% 120% at 0% 0%,#13355f 0%,rgba(19,53,95,0) 60%),#0A1A2F}
+.split li{font-size:16.5px}
+.split li svg{box-sizing:content-box;padding:3px;border-radius:99px;background:var(--brand-tint);width:15px;height:15px}
+.band-slate .split li svg{background:rgba(124,190,247,.16);color:#9CCEFA}
+.statgrid{gap:14px}
+.stat{padding:22px 22px}
+.stat b{font-size:32px;background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* shop */
+.filters{gap:10px}
+.chip{padding:9px 18px;border-width:1px}
+.prods{gap:18px}
+.prod .pbody{padding:18px}
+.prod .tag{border-radius:99px}
+.addbtn{border-radius:99px;padding:9px 16px}
+
+/* FAQ */
+.faq{gap:12px}
+.faq details{border-radius:14px;transition:box-shadow .2s ease,border-color .2s ease}
+.faq details[open]{box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--brand) 35%,var(--rule))}
+.faq summary{padding:18px 20px;font-weight:700;font-size:16.5px}
+.faq summary::after{width:28px;height:28px;border-radius:99px;background:var(--brand-tint);display:flex;align-items:center;justify-content:center;font-size:18px}
+.faq .fa{padding:0 20px 20px}
+
+/* contact */
+#contact form,#contact .info{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow-sm)}
+@media(max-width:640px){#contact form,#contact .info{padding:20px 18px}}
+input,select,textarea{border-radius:12px;border-width:1px;padding:12px 14px;background:var(--paper)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px var(--glow-blue)}
+.inforow svg{box-sizing:content-box;padding:9px;border-radius:12px;background:var(--brand-tint);margin-top:0}
+.paybox{border-radius:12px}
+
+/* cart */
+.cartpanel{border-radius:20px 0 0 20px;overflow:hidden}
+.qty button{border-radius:8px}
+
+/* mobile bar and footer */
+.mobilebar{background:color-mix(in srgb,var(--slate) 94%,transparent)}
+@supports (backdrop-filter:blur(8px)){.mobilebar{backdrop-filter:blur(12px)}}
+footer{background:#06101F;padding:48px 0 36px}
+
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 <!--ARTIFACT:HEAD:END-->
@@ -712,7 +875,7 @@ html.motion .card:hover{transform:translateY(-6px)}
 <div class="topbar">
   <div class="shell">
     <a class="logo" href="#top" aria-label="CST Computer, Jbeil">
-      <img class="logoimg" src="images/logo.jpg" alt="" width="38" height="38">
+      <img class="logoimg" src="images/logo.jpg" alt="CST Computer logo" width="38" height="38">
       <span class="logotext" id="logotext">CST <span>Computer &middot; Jbeil</span></span>
     </a>
     <nav class="topnav">
@@ -737,14 +900,16 @@ html.motion .card:hover{transform:translateY(-6px)}
 
 <header class="hero" id="top">
   <div class="shell">
+   <div class="herogrid">
+   <div class="herotext">
     <span class="label" data-en="CST Computer SARL &middot; Your trusted IT partner in Jbeil" data-fr="CST Computer SARL &middot; Votre partenaire informatique &agrave; Jbeil">CST Computer SARL &middot; Your trusted IT partner in Jbeil</span>
     <h1 data-en="Your computer, &lt;em&gt;fixed today&lt;/em&gt;." data-fr="Votre ordinateur, &lt;em&gt;r&eacute;par&eacute; aujourd'hui&lt;/em&gt;." data-html="1">Your computer, <em>fixed today</em>.</h1>
     <p class="sell" data-en="Bring it in, or send us a photo on WhatsApp. Free diagnostic, a fixed price before we start, and warranty on every repair." data-fr="Passez au magasin ou envoyez-nous une photo sur WhatsApp. Diagnostic gratuit, prix fixe avant intervention, et garantie sur chaque r&eacute;paration.">Bring it in, or send us a photo on WhatsApp. Free diagnostic, a fixed price before we start, and warranty on every repair.</p>
 
     <a class="rating" href="https://g.page/r/CRcNPrFS_heNEBM/review" target="_blank" rel="noopener" aria-label="Rate CST on Google">
       <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-      <span class="score">4.6</span>
-      <span class="src" data-en="12 reviews on Google &middot; leave a review &rarr;" data-fr="12 avis sur Google &middot; laisser un avis &rarr;">12 reviews on Google &middot; leave a review &rarr;</span>
+      <span class="score">4.9</span>
+      <span class="src" data-en="37 reviews on Google &middot; leave a review &rarr;" data-fr="37 avis sur Google &middot; laisser un avis &rarr;">37 reviews on Google &middot; leave a review &rarr;</span>
     </a>
 
     <div class="cta">
@@ -761,31 +926,15 @@ html.motion .card:hover{transform:translateY(-6px)}
         <span data-en="Directions" data-fr="Itin&eacute;raire">Directions</span>
       </a>
     </div>
-
-    <div class="qrs">
-      <div class="qr">
-        <img src="images/facebook-qr.svg" alt="QR code to the CST Computer Facebook page" width="104" height="104" loading="lazy">
-        <div class="qrtext">
-          <b data-en="Follow us on Facebook" data-fr="Suivez-nous sur Facebook">Follow us on Facebook</b>
-          <span data-en="Scan the code, or tap the link, for news, offers and photos." data-fr="Scannez le code, ou touchez le lien, pour les nouveaut&eacute;s, offres et photos.">Scan the code, or tap the link, for news, offers and photos.</span>
-          <a href="https://www.facebook.com/share/1DJnrq1X3P/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
-            <span data-en="Open our Facebook page" data-fr="Ouvrir notre page Facebook">Open our Facebook page</span>
-          </a>
-        </div>
-      </div>
-      <div class="qr">
-        <img src="images/instagram-qr.svg" alt="QR code to the CST Instagram page @cst.techs" width="104" height="104" loading="lazy">
-        <div class="qrtext">
-          <b data-en="Follow us on Instagram" data-fr="Suivez-nous sur Instagram">Follow us on Instagram</b>
-          <span data-en="Scan the code, or tap the link, for photos, reels and new arrivals." data-fr="Scannez le code, ou touchez le lien, pour photos, reels et nouveaut&eacute;s.">Scan the code, or tap the link, for photos, reels and new arrivals.</span>
-          <a href="https://www.instagram.com/cst.techs/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
-            <span data-en="Open @cst.techs" data-fr="Ouvrir @cst.techs">Open @cst.techs</span>
-          </a>
-        </div>
-      </div>
-    </div>
+   </div>
+   <figure class="heroart">
+    <img src="images/shop/shop-counter.jpg" alt="Inside the CST shop in Jbeil: the counter with keyboards and mice on display" width="1200" height="900" fetchpriority="high" decoding="async">
+    <figcaption class="herotag">
+     <span class="openbadge" id="openbadge-hero"><span class="dot"></span><span class="txt"></span></span>
+     <span class="herotag-place" data-en="Next to Enjm gas station, Jbeil" data-fr="&Agrave; c&ocirc;t&eacute; de la station Enjm, Jbeil">Next to Enjm gas station, Jbeil</span>
+    </figcaption>
+   </figure>
+   </div>
 
     <div class="promise">
       <div><b data-en="Free diagnostic" data-fr="Diagnostic gratuit">Free diagnostic</b><span data-en="We find the fault before you pay anything" data-fr="Nous trouvons la panne avant tout paiement">We find the fault before you pay anything</span></div>
@@ -794,7 +943,7 @@ html.motion .card:hover{transform:translateY(-6px)}
       <div><b data-en="Same day" data-fr="Le jour m&ecirc;me">Same day</b><span data-en="Most common repairs, if the part is in stock" data-fr="La plupart des r&eacute;parations, si la pi&egrave;ce est en stock">Most common repairs, if the part is in stock</span></div>
     </div>
 
-    <p class="strap" style="margin:26px 0 0">WE <b>SOLVE.</b> WE <b>SUPPORT.</b> YOU <b>SUCCEED.</b></p>
+    <p class="strap">WE <b>SOLVE.</b> WE <b>SUPPORT.</b> YOU <b>SUCCEED.</b></p>
   </div>
 </header>
 
@@ -829,26 +978,26 @@ html.motion .card:hover{transform:translateY(-6px)}
 <section style="padding-top:0">
   <div class="shell" style="padding-top:44px">
     <div class="pillars">
-      <div class="pillar">
+      <a class="pillar" href="#store" aria-label="Hardware: see products">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="18" y="9" width="4" height="11" rx="1"/></svg>
-        <h3>Hardware</h3>
+        <h3 data-en="Hardware" data-fr="Mat&eacute;riel">Hardware</h3>
         <p data-en="Computers, servers and peripherals. Sales and repair." data-fr="Ordinateurs, serveurs et p&eacute;riph&eacute;riques. Vente et r&eacute;paration.">Computers, servers and peripherals. Sales and repair.</p>
-      </div>
-      <div class="pillar">
+      </a>
+      <a class="pillar" href="#services" aria-label="Software: see services">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
-        <h3>Software</h3>
+        <h3 data-en="Software" data-fr="Logiciels">Software</h3>
         <p data-en="Installation, licensing and troubleshooting." data-fr="Installation, licences et d&eacute;pannage.">Installation, licensing and troubleshooting.</p>
-      </div>
-      <div class="pillar">
+      </a>
+      <a class="pillar" href="#business" aria-label="Networking: see business services">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg>
-        <h3>Networking</h3>
+        <h3 data-en="Networking" data-fr="R&eacute;seaux">Networking</h3>
         <p data-en="Secure, reliable networks for home and business." data-fr="R&eacute;seaux s&ucirc;rs et fiables, maison et entreprise.">Secure, reliable networks for home and business.</p>
-      </div>
-      <div class="pillar">
+      </a>
+      <a class="pillar" href="#contact" aria-label="Technical support: contact us">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2" y="13" width="4.5" height="6" rx="1.6"/><rect x="17.5" y="13" width="4.5" height="6" rx="1.6"/><path d="M20 19v.6a2.4 2.4 0 0 1-2.4 2.4H13"/></svg>
         <h3 data-en="Technical support" data-fr="Support technique">Technical support</h3>
         <p data-en="On-site or remote. We are here when you need us." data-fr="Sur site ou &agrave; distance. Nous sommes l&agrave; quand il faut.">On-site or remote. We are here when you need us.</p>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -936,6 +1085,24 @@ html.motion .card:hover{transform:translateY(-6px)}
         <b data-en="Fixed, tested, guaranteed" data-fr="R&eacute;par&eacute;, test&eacute;, garanti">Fixed, tested, guaranteed</b>
         <span data-en="Most repairs the same day. Warranty on parts and on our work, and your files stay yours." data-fr="La plupart le jour m&ecirc;me. Garantie pi&egrave;ces et main-d'&oelig;uvre, et vos fichiers restent les v&ocirc;tres.">Most repairs the same day. Warranty on parts and on our work, and your files stay yours.</span>
       </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="shell">
+    <div class="sechead">
+      <span class="label" data-en="Our shop" data-fr="Le magasin">Our shop</span>
+      <h2 data-en="Come and see us in Jbeil." data-fr="Venez nous voir &agrave; Jbeil.">Come and see us in Jbeil.</h2>
+      <p data-en="Laptops, parts, accessories and cameras on the shelves, and a counter where we look at your device while you wait." data-fr="Ordinateurs, pi&egrave;ces, accessoires et cam&eacute;ras en rayon, et un comptoir o&ugrave; nous regardons votre appareil pendant que vous attendez.">Laptops, parts, accessories and cameras on the shelves, and a counter where we look at your device while you wait.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="images/shop/shop-counter.jpg" alt="The CST counter with keyboards and mice on display" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Our counter" data-fr="Notre comptoir">Our counter</figcaption></figure>
+      <figure><img src="images/shop/shop-shelves.jpg" alt="Shelves of routers, keyboards, mice and accessories" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Networking and accessories" data-fr="R&eacute;seau et accessoires">Networking and accessories</figcaption></figure>
+      <figure><img src="images/shop/shop-graphics-cards.jpg" alt="Graphics cards on the shelf, including GeForce RTX models" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Graphics cards and PC parts" data-fr="Cartes graphiques et pi&egrave;ces PC">Graphics cards and PC parts</figcaption></figure>
+      <figure><img src="images/shop/shop-laptops.jpg" alt="Shop shelves with a laptop on the front counter" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Laptops and peripherals" data-fr="Ordinateurs et p&eacute;riph&eacute;riques">Laptops and peripherals</figcaption></figure>
+      <figure><img src="images/shop/shop-cctv.jpg" alt="Shelf of CCTV cameras and video recorders" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="CCTV cameras and recorders" data-fr="Cam&eacute;ras et enregistreurs">CCTV cameras and recorders</figcaption></figure>
+      <figure><img src="images/shop/shop-accessories.jpg" alt="Headphones, phone accessories and tripods on display" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Audio and phone accessories" data-fr="Audio et accessoires t&eacute;l&eacute;phone">Audio and phone accessories</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1145,8 +1312,8 @@ html.motion .card:hover{transform:translateY(-6px)}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2a11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6c.1.3 0 .7-.2 1z"/></svg>
           <div>
             <b data-en="Call us" data-fr="Appelez-nous">Call us</b>
-            <a class="tel" href="tel:+9619543055">09 543 055</a>
-            <a class="tel" href="tel:+9613429017" style="display:block;margin-top:2px">03 429 017 <span style="font-size:13px;color:var(--muted);font-weight:400" data-en="(mobile &amp; WhatsApp)" data-fr="(mobile &amp; WhatsApp)">(mobile &amp; WhatsApp)</span></a>
+            <a class="tel" href="tel:+9613429017">03 429 017 <span style="font-size:13px;color:var(--muted);font-weight:400" data-en="(mobile &amp; WhatsApp)" data-fr="(mobile &amp; WhatsApp)">(mobile &amp; WhatsApp)</span></a>
+            <a class="tel" href="tel:+9619543055" style="display:block;margin-top:2px">09 543 055 <span style="font-size:13px;color:var(--muted);font-weight:400" data-en="(landline)" data-fr="(fixe)">(landline)</span></a>
           </div>
         </div>
         <div class="inforow">
@@ -1168,7 +1335,7 @@ html.motion .card:hover{transform:translateY(-6px)}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.6 4 2.3-.9 1.6L11 13.4V6h2z"/></svg>
           <div>
             <b data-en="Opening hours" data-fr="Horaires">Opening hours</b>
-            <p><span data-en="Monday to Saturday, 09:00 until 19:30" data-fr="Du lundi au samedi, 09h00 jusqu'&agrave; 19h30">Monday to Saturday, 09:00 until 19:30</span></p>
+            <p><span data-en="Monday to Friday: 09:00 to 19:30" data-fr="Du lundi au vendredi : 09h00 &agrave; 19h30">Monday to Friday: 09:00 to 19:30</span><br><span data-en="Saturday: 10:30 to 16:30" data-fr="Samedi : 10h30 &agrave; 16h30">Saturday: 10:30 to 16:30</span><br><span data-en="Sunday: closed" data-fr="Dimanche : ferm&eacute;">Sunday: closed</span><br><span data-en="Holidays: closed on 25 and 31 December" data-fr="F&ecirc;tes : ferm&eacute; les 25 et 31 d&eacute;cembre">Holidays: closed on 25 and 31 December</span></p>
             <span class="openbadge" id="openbadge-contact"><span class="dot"></span><span class="txt"></span></span>
           </div>
         </div>
@@ -1208,8 +1375,8 @@ html.motion .card:hover{transform:translateY(-6px)}
     </div>
     <div>
       <b data-en="Contact" data-fr="Contact">Contact</b>
-      <a href="tel:+9619543055">09 543 055</a>
       <a href="tel:+9613429017">03 429 017</a>
+      <a href="tel:+9619543055">09 543 055</a>
       <a href="https://wa.me/9613429017" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.facebook.com/share/1DJnrq1X3P/" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.instagram.com/cst.techs/" target="_blank" rel="noopener">Instagram</a>
@@ -1235,7 +1402,7 @@ html.motion .card:hover{transform:translateY(-6px)}
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
     <span data-en="Map" data-fr="Carte">Map</span>
   </a>
-  <a href="#" id="mbasket">
+  <a href="#store" id="mbasket">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.55L20.5 7H6"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
     <span data-en="Basket" data-fr="Panier">Basket</span>
     <span class="mn" id="mbasketcount">0</span>
@@ -1352,14 +1519,18 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
   if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Open now / Closed, worked out in Beirut time ----------
-     OPEN_FROM / OPEN_TO are 24-hour numbers. DAYS is 0=Sunday .. 6=Saturday.
+     HOURS gives [opens, closes] as 24-hour numbers for each open day,
+     0=Sunday .. 6=Saturday (10.5 means 10:30). A day that is missing is closed.
      Change these if your hours change, and change them on Google too.        */
-  var OPEN_FROM = 9;      /* opens 09:00  <- CHANGE-ME-HOURS if this is wrong */
-  var OPEN_TO   = 19.5;   /* closes 19:30 */
-  var OPEN_DAYS = [1,2,3,4,5,6];   /* Monday to Saturday */
+  var HOURS = {
+    1: [9, 19.5], 2: [9, 19.5], 3: [9, 19.5], 4: [9, 19.5], 5: [9, 19.5],   /* Mon-Fri 09:00-19:30 */
+    6: [10.5, 16.5]                                                         /* Saturday 10:30-16:30 */
+  };
+  /* Holidays when the shop is closed, as "MM-DD" (every year). */
+  var CLOSED_DATES = ["12-25", "12-31"];   /* Christmas Day, New Year's Eve */
 
   (function openNow(){
-    var els = [document.getElementById('openbadge-top'), document.getElementById('openbadge-contact')].filter(Boolean);
+    var els = [document.getElementById('openbadge-top'), document.getElementById('openbadge-hero'), document.getElementById('openbadge-contact')].filter(Boolean);
     if (!els.length) return;
 
     function beirut(){
@@ -1370,11 +1541,27 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
         var g = {};
         f.forEach(function(p){ g[p.type] = p.value; });
         var map = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
-        return { day: map[g.weekday], h: Number(g.hour) + Number(g.minute)/60 };
+        var dp = new Intl.DateTimeFormat('en-CA', {
+          timeZone:'Asia/Beirut', year:'numeric', month:'2-digit', day:'2-digit'
+        }).formatToParts(new Date());
+        var q = {};
+        dp.forEach(function(p){ q[p.type] = p.value; });
+        return { day: map[g.weekday], h: Number(g.hour) + Number(g.minute)/60,
+                 y: Number(q.year), m: Number(q.month), d: Number(q.day) };
       } catch(e) {
         var d = new Date();
-        return { day: d.getDay(), h: d.getHours() + d.getMinutes()/60 };
+        return { day: d.getDay(), h: d.getHours() + d.getMinutes()/60,
+                 y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() };
       }
+    }
+
+    /* Is the shop open on the day that is `ahead` days after today? */
+    /* Returns that day's [opens, closes], or null when closed. */
+    function openOn(now, ahead){
+      var t = new Date(Date.UTC(now.y, now.m - 1, now.d + ahead));
+      var md = String(t.getUTCMonth() + 1).padStart(2,'0') + '-' + String(t.getUTCDate()).padStart(2,'0');
+      if (CLOSED_DATES.indexOf(md) !== -1) return null;
+      return HOURS[t.getUTCDay()] || null;
     }
 
     function hhmm(n){
@@ -1384,26 +1571,28 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
 
     function paint(){
       var now = beirut();
-      var open = OPEN_DAYS.indexOf(now.day) !== -1 && now.h >= OPEN_FROM && now.h < OPEN_TO;
-      var soon = open && (OPEN_TO - now.h) <= 1;
+      var today = openOn(now, 0);
+      var open = !!today && now.h >= today[0] && now.h < today[1];
+      var soon = open && (today[1] - now.h) <= 1;
       var txt;
       if (open) {
         txt = lang === 'fr'
-          ? (soon ? 'Ouvert · ferme à ' + hhmm(OPEN_TO) : 'Ouvert · jusqu’à ' + hhmm(OPEN_TO))
-          : (soon ? 'Open · closing at ' + hhmm(OPEN_TO) : 'Open now · until ' + hhmm(OPEN_TO));
+          ? (soon ? 'Ouvert · ferme à ' + hhmm(today[1]) : 'Ouvert · jusqu’à ' + hhmm(today[1]))
+          : (soon ? 'Open · closing at ' + hhmm(today[1]) : 'Open now · until ' + hhmm(today[1]));
       } else {
-        var nextDay = now.day;
-        for (var i = 1; i <= 7; i++) {
-          var d = (now.day + i) % 7;
-          if (OPEN_DAYS.indexOf(d) !== -1) { nextDay = d; break; }
-        }
-        var opensToday = OPEN_DAYS.indexOf(now.day) !== -1 && now.h < OPEN_FROM;
+        var ahead = 1;
+        while (ahead < 14 && !openOn(now, ahead)) ahead++;
+        var nextDay = (now.day + ahead) % 7;
+        var opensToday = !!today && now.h < today[0];
+        var next = opensToday ? today : openOn(now, ahead);
         var when = opensToday
           ? (lang === 'fr' ? 'aujourd’hui' : 'today')
-          : (nextDay === (now.day + 1) % 7
+          : (ahead === 1
               ? (lang === 'fr' ? 'demain' : 'tomorrow')
-              : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][nextDay]);
-        txt = (lang === 'fr' ? 'Fermé · ouvre ' : 'Closed · opens ') + when + ' ' + hhmm(OPEN_FROM);
+              : (lang === 'fr'
+                  ? ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']
+                  : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'])[nextDay]);
+        txt = (lang === 'fr' ? 'Fermé · ouvre ' : 'Closed · opens ') + when + ' ' + hhmm(next ? next[0] : 9);
       }
       els.forEach(function(el){
         el.classList.toggle('yes', open);
@@ -1929,7 +2118,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
       if (delay) el.style.transitionDelay = delay + 'ms';
       targets.push(el);
     }
-    ['.chooser', '.pillars', '#services .svc', '#services .how', '.faq', '#students .statgrid']
+    ['.chooser', '.pillars', '.gallery', '#services .svc', '#services .how', '.faq', '#students .statgrid']
       .forEach(function(sel){
         document.querySelectorAll(sel).forEach(function(parent){
           Array.prototype.forEach.call(parent.children, function(child, i){
@@ -1938,7 +2127,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
         });
       });
     ['.sechead', '#students .split > div', '#business .split > div',
-     '#contact form', '#contact .info', '.qr']
+     '#contact form', '#contact .info', '.heroart']
       .forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ add(el, 0); }); });
 
     function showAll(){ targets.forEach(function(el){ el.classList.add('vis'); }); }
