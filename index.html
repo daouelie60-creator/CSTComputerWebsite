@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="CST - Computer Solution Technology, Jbeil (Byblos). Computer and laptop repair, laptops, phone cases and accessories, printers, UPS, data recovery, networks and CCTV. Free diagnostic. Call or WhatsApp 03 429 017.">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://cst-sarl.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="CST - Computer Solution Technology | Jbeil, Byblos">
 <meta property="og:description" content="Computer repair, laptops, printers and IT services in Jbeil (Byblos). Free diagnostic, fixed price before we start, warranty on parts and labour.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:image" content="https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg">
+<meta property="og:image" content="https://cst-sarl.com/images/logo.jpg">
 <meta property="og:image:width" content="240">
 <meta property="og:image:height" content="240">
 <meta property="og:image:alt" content="CST Computer logo">
-<meta property="og:url" content="https://daouelie60-creator.github.io/CSTComputerWebsite/">
+<meta property="og:url" content="https://cst-sarl.com/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
 <link rel="apple-touch-icon" href="images/logo.jpg">
@@ -100,12 +101,13 @@
 {
   "@context": "https://schema.org",
   "@type": "ComputerStore",
+  "url": "https://cst-sarl.com/",
   "name": "CST - Computer Solution Technology",
   "alternateName": ["CST Jbeil", "CST Byblos"],
   "description": "Computer and laptop sales, repair and IT services in Jbeil (Byblos), Lebanon.",
-  "image": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
+  "image": "https://cst-sarl.com/images/logo.jpg",
   "telephone": "+9613429017",
-  "logo": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
+  "logo": "https://cst-sarl.com/images/logo.jpg",
   "email": "sales@cst-sarl.com",
   "contactPoint": [{
     "@type": "ContactPoint",
@@ -160,8 +162,47 @@
 }
 </script>
 
+<!--
+  GOOGLE ANALYTICS (off until you add your ID)
+  Create a free GA4 property at https://analytics.google.com, copy its
+  Measurement ID (it looks like G-XXXXXXXXXX) and paste it between the quotes
+  below. While the quotes are empty, nothing loads and nothing is tracked.
+  Once on, it also counts taps on WhatsApp and phone links. In GA4, mark
+  whatsapp_click and call_click as key events.
+
+  IMPORTANT, DO THIS BEFORE ADDING THE ID: in GA4, under Data streams > your
+  site > Enhanced measurement, switch OFF "Outbound clicks". Otherwise Google
+  records the full WhatsApp link, which contains what the customer typed.
+-->
+<script>
+(function(){
+  var GA_ID = "";
+  if (!GA_ID) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+  document.head.appendChild(s);
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var wa = a.href.indexOf('https://wa.me/') === 0;
+    if (!wa && a.href.indexOf('tel:') !== 0) return;
+    var sec = a.closest('section[id]');
+    // Send only the place on the page. The WhatsApp link holds the message.
+    gtag('event', wa ? 'whatsapp_click' : 'call_click', {
+      link_place: a.id || (sec && sec.id) || 'other'
+    });
+  });
+})();
+</script>
+
 <!--ARTIFACT:HEAD:START-->
-<title>CST Computer Solution Technology</title>
+<title>Computer &amp; Laptop Repair in Jbeil (Byblos) | CST</title>
 <style>
 :root{
   /* CST brand: deep navy ground, circuit blue accent, silver highlights */
