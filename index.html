@@ -11,11 +11,12 @@
 <meta property="og:description" content="Computer repair, laptops, printers and IT services in Jbeil (Byblos). Free diagnostic, fixed price before we start, warranty on parts and labour.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:image" content="https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg">
-<meta property="og:image:width" content="240">
-<meta property="og:image:height" content="240">
+<meta property="og:image" content="https://daouelie60-creator.github.io/CSTComputerWebsite/images/og-shop.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The CST Computer counter and shelves in Jbeil">
 <meta property="og:url" content="https://daouelie60-creator.github.io/CSTComputerWebsite/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
 <link rel="apple-touch-icon" href="images/logo.jpg">
 
@@ -102,6 +103,7 @@
   "name": "CST - Computer Solution Technology",
   "alternateName": ["CST Jbeil", "CST Byblos"],
   "description": "Computer and laptop sales, repair and IT services in Jbeil (Byblos), Lebanon.",
+  "image": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/og-shop.jpg",
   "telephone": "+9613429017",
   "logo": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
   "image": "https://daouelie60-creator.github.io/CSTComputerWebsite/images/logo.jpg",
@@ -334,7 +336,7 @@ a{color:var(--brand)}
 /* ---------- four pillars ---------- */
 .pillars{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 @media(min-width:900px){.pillars{grid-template-columns:repeat(4,1fr);gap:14px}}
-.pillar{background:var(--surface);padding:26px 22px 28px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--rule);border-radius:6px;box-shadow:0 2px 8px rgba(10,26,47,.06);transition:all .28s cubic-bezier(.16,.7,.3,1)}
+.pillar{color:inherit;text-decoration:none;background:var(--surface);padding:26px 22px 28px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--rule);border-radius:6px;box-shadow:0 2px 8px rgba(10,26,47,.06);transition:all .28s cubic-bezier(.16,.7,.3,1)}
 .pillar:hover{transform:translateY(-4px);border-color:var(--brand-accent);box-shadow:0 12px 28px rgba(22,104,196,.12)}
 .pillar svg{width:40px;height:40px;color:var(--brand-2);margin-bottom:4px;transition:transform .28s cubic-bezier(.16,.7,.3,1)}
 .pillar:hover svg{transform:scale(1.12) translateY(-2px)}
@@ -378,6 +380,11 @@ section{padding:56px 0}
 .sechead p{color:var(--muted);font-size:17.5px;margin:0}
 
 /* ---------- services ---------- */
+.gallery{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);gap:14px}}
+.gallery figure{margin:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:9px 12px;font-size:14px;color:var(--ink-2)}
 .svc{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.svc{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.svc{grid-template-columns:repeat(4,1fr)}}
@@ -712,7 +719,7 @@ html.motion .card:hover{transform:translateY(-6px)}
 <div class="topbar">
   <div class="shell">
     <a class="logo" href="#top" aria-label="CST Computer, Jbeil">
-      <img class="logoimg" src="images/logo.jpg" alt="" width="38" height="38">
+      <img class="logoimg" src="images/logo.jpg" alt="CST Computer logo" width="38" height="38">
       <span class="logotext" id="logotext">CST <span>Computer &middot; Jbeil</span></span>
     </a>
     <nav class="topnav">
@@ -743,8 +750,8 @@ html.motion .card:hover{transform:translateY(-6px)}
 
     <a class="rating" href="https://g.page/r/CRcNPrFS_heNEBM/review" target="_blank" rel="noopener" aria-label="Rate CST on Google">
       <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-      <span class="score">4.6</span>
-      <span class="src" data-en="12 reviews on Google &middot; leave a review &rarr;" data-fr="12 avis sur Google &middot; laisser un avis &rarr;">12 reviews on Google &middot; leave a review &rarr;</span>
+      <span class="score">4.9</span>
+      <span class="src" data-en="37 reviews on Google &middot; leave a review &rarr;" data-fr="37 avis sur Google &middot; laisser un avis &rarr;">37 reviews on Google &middot; leave a review &rarr;</span>
     </a>
 
     <div class="cta">
@@ -829,26 +836,26 @@ html.motion .card:hover{transform:translateY(-6px)}
 <section style="padding-top:0">
   <div class="shell" style="padding-top:44px">
     <div class="pillars">
-      <div class="pillar">
+      <a class="pillar" href="#store" aria-label="Hardware: see products">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="18" y="9" width="4" height="11" rx="1"/></svg>
-        <h3>Hardware</h3>
+        <h3 data-en="Hardware" data-fr="Mat&eacute;riel">Hardware</h3>
         <p data-en="Computers, servers and peripherals. Sales and repair." data-fr="Ordinateurs, serveurs et p&eacute;riph&eacute;riques. Vente et r&eacute;paration.">Computers, servers and peripherals. Sales and repair.</p>
-      </div>
-      <div class="pillar">
+      </a>
+      <a class="pillar" href="#services" aria-label="Software: see services">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
-        <h3>Software</h3>
+        <h3 data-en="Software" data-fr="Logiciels">Software</h3>
         <p data-en="Installation, licensing and troubleshooting." data-fr="Installation, licences et d&eacute;pannage.">Installation, licensing and troubleshooting.</p>
-      </div>
-      <div class="pillar">
+      </a>
+      <a class="pillar" href="#business" aria-label="Networking: see business services">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg>
-        <h3>Networking</h3>
+        <h3 data-en="Networking" data-fr="R&eacute;seaux">Networking</h3>
         <p data-en="Secure, reliable networks for home and business." data-fr="R&eacute;seaux s&ucirc;rs et fiables, maison et entreprise.">Secure, reliable networks for home and business.</p>
-      </div>
-      <div class="pillar">
+      </a>
+      <a class="pillar" href="#contact" aria-label="Technical support: contact us">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2" y="13" width="4.5" height="6" rx="1.6"/><rect x="17.5" y="13" width="4.5" height="6" rx="1.6"/><path d="M20 19v.6a2.4 2.4 0 0 1-2.4 2.4H13"/></svg>
         <h3 data-en="Technical support" data-fr="Support technique">Technical support</h3>
         <p data-en="On-site or remote. We are here when you need us." data-fr="Sur site ou &agrave; distance. Nous sommes l&agrave; quand il faut.">On-site or remote. We are here when you need us.</p>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -936,6 +943,24 @@ html.motion .card:hover{transform:translateY(-6px)}
         <b data-en="Fixed, tested, guaranteed" data-fr="R&eacute;par&eacute;, test&eacute;, garanti">Fixed, tested, guaranteed</b>
         <span data-en="Most repairs the same day. Warranty on parts and on our work, and your files stay yours." data-fr="La plupart le jour m&ecirc;me. Garantie pi&egrave;ces et main-d'&oelig;uvre, et vos fichiers restent les v&ocirc;tres.">Most repairs the same day. Warranty on parts and on our work, and your files stay yours.</span>
       </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="shell">
+    <div class="sechead">
+      <span class="label" data-en="Our shop" data-fr="Le magasin">Our shop</span>
+      <h2 data-en="Come and see us in Jbeil." data-fr="Venez nous voir &agrave; Jbeil.">Come and see us in Jbeil.</h2>
+      <p data-en="Laptops, parts, accessories and cameras on the shelves, and a counter where we look at your device while you wait." data-fr="Ordinateurs, pi&egrave;ces, accessoires et cam&eacute;ras en rayon, et un comptoir o&ugrave; nous regardons votre appareil pendant que vous attendez.">Laptops, parts, accessories and cameras on the shelves, and a counter where we look at your device while you wait.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="images/shop/shop-counter.jpg" alt="The CST counter with keyboards and mice on display" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Our counter" data-fr="Notre comptoir">Our counter</figcaption></figure>
+      <figure><img src="images/shop/shop-shelves.jpg" alt="Shelves of routers, keyboards, mice and accessories" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Networking and accessories" data-fr="R&eacute;seau et accessoires">Networking and accessories</figcaption></figure>
+      <figure><img src="images/shop/shop-graphics-cards.jpg" alt="Graphics cards on the shelf, including GeForce RTX models" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Graphics cards and PC parts" data-fr="Cartes graphiques et pi&egrave;ces PC">Graphics cards and PC parts</figcaption></figure>
+      <figure><img src="images/shop/shop-laptops.jpg" alt="Shop shelves with a laptop on the front counter" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Laptops and peripherals" data-fr="Ordinateurs et p&eacute;riph&eacute;riques">Laptops and peripherals</figcaption></figure>
+      <figure><img src="images/shop/shop-cctv.jpg" alt="Shelf of CCTV cameras and video recorders" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="CCTV cameras and recorders" data-fr="Cam&eacute;ras et enregistreurs">CCTV cameras and recorders</figcaption></figure>
+      <figure><img src="images/shop/shop-accessories.jpg" alt="Headphones, phone accessories and tripods on display" width="1200" height="900" loading="lazy" decoding="async"><figcaption data-en="Audio and phone accessories" data-fr="Audio et accessoires t&eacute;l&eacute;phone">Audio and phone accessories</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1145,8 +1170,8 @@ html.motion .card:hover{transform:translateY(-6px)}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2a11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6c.1.3 0 .7-.2 1z"/></svg>
           <div>
             <b data-en="Call us" data-fr="Appelez-nous">Call us</b>
-            <a class="tel" href="tel:+9619543055">09 543 055</a>
-            <a class="tel" href="tel:+9613429017" style="display:block;margin-top:2px">03 429 017 <span style="font-size:13px;color:var(--muted);font-weight:400" data-en="(mobile &amp; WhatsApp)" data-fr="(mobile &amp; WhatsApp)">(mobile &amp; WhatsApp)</span></a>
+            <a class="tel" href="tel:+9613429017">03 429 017 <span style="font-size:13px;color:var(--muted);font-weight:400" data-en="(mobile &amp; WhatsApp)" data-fr="(mobile &amp; WhatsApp)">(mobile &amp; WhatsApp)</span></a>
+            <a class="tel" href="tel:+9619543055" style="display:block;margin-top:2px">09 543 055 <span style="font-size:13px;color:var(--muted);font-weight:400" data-en="(landline)" data-fr="(fixe)">(landline)</span></a>
           </div>
         </div>
         <div class="inforow">
@@ -1168,7 +1193,7 @@ html.motion .card:hover{transform:translateY(-6px)}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.6 4 2.3-.9 1.6L11 13.4V6h2z"/></svg>
           <div>
             <b data-en="Opening hours" data-fr="Horaires">Opening hours</b>
-            <p><span data-en="Monday to Saturday, 09:00 until 19:30" data-fr="Du lundi au samedi, 09h00 jusqu'&agrave; 19h30">Monday to Saturday, 09:00 until 19:30</span></p>
+            <p><span data-en="Monday to Saturday: 09:00 to 19:30" data-fr="Du lundi au samedi : 09h00 &agrave; 19h30">Monday to Saturday: 09:00 to 19:30</span><br><span data-en="Sunday: closed" data-fr="Dimanche : ferm&eacute;">Sunday: closed</span></p>
             <span class="openbadge" id="openbadge-contact"><span class="dot"></span><span class="txt"></span></span>
           </div>
         </div>
@@ -1208,8 +1233,8 @@ html.motion .card:hover{transform:translateY(-6px)}
     </div>
     <div>
       <b data-en="Contact" data-fr="Contact">Contact</b>
-      <a href="tel:+9619543055">09 543 055</a>
       <a href="tel:+9613429017">03 429 017</a>
+      <a href="tel:+9619543055">09 543 055</a>
       <a href="https://wa.me/9613429017" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.facebook.com/share/1DJnrq1X3P/" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.instagram.com/cst.techs/" target="_blank" rel="noopener">Instagram</a>
@@ -1235,7 +1260,7 @@ html.motion .card:hover{transform:translateY(-6px)}
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
     <span data-en="Map" data-fr="Carte">Map</span>
   </a>
-  <a href="#" id="mbasket">
+  <a href="#store" id="mbasket">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.55L20.5 7H6"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
     <span data-en="Basket" data-fr="Panier">Basket</span>
     <span class="mn" id="mbasketcount">0</span>
@@ -1929,7 +1954,7 @@ var CURRENCY = "$";   /* change to "LBP " if you price in Lebanese pounds */
       if (delay) el.style.transitionDelay = delay + 'ms';
       targets.push(el);
     }
-    ['.chooser', '.pillars', '#services .svc', '#services .how', '.faq', '#students .statgrid']
+    ['.chooser', '.pillars', '.gallery', '#services .svc', '#services .how', '.faq', '#students .statgrid']
       .forEach(function(sel){
         document.querySelectorAll(sel).forEach(function(parent){
           Array.prototype.forEach.call(parent.children, function(child, i){
